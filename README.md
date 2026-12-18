@@ -1,10 +1,12 @@
 # BIN STUDIO — V2.1 + VERMILION SLASH
 
-在现线上网站（原版互动图 + 中英文切换 + 品牌开场 + 全屏菜单 + 景深定焦）
+在现线上网站（中英文切换 + 品牌开场 + 全屏菜单）
 基础上新增两套品牌交互。未部署线上，等验收后拍板。
 
-> 2026-12-18 按斌要求：印章与图纸卷已撤掉，点击物体回到景深定焦
->（选中推近、其余缩小淡下，再点或 RESET 还原）。
+> 2026-12-18 按斌要求：印章与图纸卷已撤掉；首页右侧互动图也撤掉，
+> 首页第一屏铺满原创轨道图（assets/art/hero-orbit.jpg，等高线星球藏 B + 朱砂斜切，
+> 以斌提供的参考图为灵感重新生成，非原图），
+> 进网页就是这张图；其他栏目与版式不动。
 
 ## VERMILION SLASH 朱砂切割转场
 
@@ -22,11 +24,9 @@
 
 - `index.html` — 页面结构与转场遮罩
 - `styles.css` — 全站样式；文件尾部为 VERMILION SLASH 转场
-- `script.js` — 互动图手势、菜单、中英切换、开场与转场逻辑
-- `pointer.js` — 拖动/点击手势状态机（区分拖动与点击）
-- `assets/logo/` — 定稿 Logo 与 favicon
-- `tests/` — `drag.test.js`（20 次拖动）、`slash.test.js`（10 次连点切换），
-  `node tests/xxx.test.js` 直接跑
+- `script.js` — 菜单、中英切换、开场与转场逻辑
+- `assets/logo/` — 定稿 Logo 与 favicon；`assets/art/` — 首页轨道作品图
+- `tests/` — `slash.test.js`（10 次连点切换），`node tests/slash.test.js` 直接跑
 
 ## 运行与部署
 
