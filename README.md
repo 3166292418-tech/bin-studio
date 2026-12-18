@@ -1,32 +1,28 @@
-# BIN STUDIO — Interactive Homepage Hero V1.1
+# BIN STUDIO — 原版优化版（V2.1）
 
-## Try the interactive artwork
-- Move your pointer over the artwork: the geometric forms respond with subtle parallax.
-- Click an empty area of the artwork: switch to an alternate color/composition state.
-- Drag the rings, disc, or red/black cut shape to rearrange the composition.
-- Click `RESET` to restore the original composition.
-- On a keyboard, focus the artwork and press Enter or Space to switch states; Escape resets.
+按斌 2026-12-18 的意见：不要 3D 装置、不要新版 WORK/AI LAB 页面，
+保持 V1.1 原来的首页互动图与 02 WORK / 03 ABOUT / 04 AI LAB 原有板块，
+只优化原来的互动，并让鼠标动态更有趣。
 
-## Files
-- `index.html` — page structure and content
-- `styles.css` — responsive visual system and interactive states
-- `script.js` — mobile navigation, artwork interactions and back-to-top
+## 改了什么
 
-## Preview locally
-1. Unzip the package.
-2. Open `index.html` in a modern browser.
-3. Google Fonts load from the internet; fallback fonts are provided.
+- **拖动修复**：共享手势状态机（`pointer.js`），连续拖动不再误判点击切色；
+  `node tests/drag.test.js` 20 次拖动验收通过。
+- **原互动图优化**：拖动物体松手带惯性滑行、单击空白有朱砂涟漪并切换配色、
+  鼠标移动时分层视差 + 轻微 3D 倾斜、悬停物体投影、RESET 连配色一起恢复。
+- **鼠标动态**：橙红几何光标随移动方向旋转、身后留朱砂斜切拖尾粒子、
+  点击时爆开一圈斜线、悬停可交互元素变圆放大、圆形按钮与 RESET 有磁吸效果。
+  触屏与 `prefers-reduced-motion` 时自动关闭。
+- **Logo**：页眉换成定稿宽版 BIN STUDIO SVG（原 CSS 占位退役），加 favicon。
+- **联系方式**：原示例邮箱未确认，改为待配置占位，确认后替换 `index.html` 里
+  `contact-placeholder` 一行。
 
-## Brand notes
-- Ink: `#111214`
-- Warm paper: `#F0EEE8`
-- Muted grey: `#A4A49D`
-- Vermilion: `#D95C3F`
+## 没改什么
 
-The header B is still a CSS placeholder pending replacement with the approved BIN_STUDIO_Logo_v1 asset. The hero image is made from interactive CSS geometry, not a flattened screenshot.
+- 页面结构、文案、配色、02/03/04 板块与 V1.1 原版一致。
+- 没有 3D 装置、没有作品详情页、没有 AI LAB 编辑器、没有 JOURNAL。
 
-## Next production steps
-1. Replace the temporary mark with the approved SVG logo.
-2. Create interactive project cards that open full-screen case studies.
-3. Add a custom cursor only if it improves usability; preserve normal touch and keyboard access.
-4. Confirm the contact email and social links before publishing.
+## 运行
+
+直接打开 `index.html`，或 `python3 -m http.server 8000` 后访问 localhost:8000。
+部署沿用现有仓库分片方式，见上一版包内 `DEPLOY.md`；本包未覆盖线上。
